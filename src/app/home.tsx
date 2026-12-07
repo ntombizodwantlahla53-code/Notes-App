@@ -108,6 +108,11 @@ export default function Home() {
     <ScrollView style={styles.container}>
       <View style={styles.content}>
         <Text style={styles.title}>Welcome to Notes App</Text>
+        <Pressable style={styles.button}
+        onPress={() => router.push("/profile")}>
+          <Text style={styles.buttonText}>My Profile</Text>
+        </Pressable>
+        
         <Pressable
           style={styles.button}
           onPress={() => router.push('/add-note')}

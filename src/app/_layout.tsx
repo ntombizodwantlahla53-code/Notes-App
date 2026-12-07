@@ -15,10 +15,12 @@ export default function TabLayout() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
+      <Stack.Screen name="register" />
       <Stack.Screen name="login" />
       <Stack.Screen name="home" />
+      <Stack.Screen name="profile" />
+      <Stack.Screen name="add-note" />
       <Stack.Screen name="view-note" />
-      <Stack.Screen name="edit-note" />
     </Stack>
   );
 }

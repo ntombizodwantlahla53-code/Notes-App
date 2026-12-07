@@ -1,8 +1,78 @@
-import Registration from '@/components/Registration';
+import { View, Text, Pressable, StyleSheet } from "react-native";
+import { router } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function Index() {
-  return <Registration />;
+export default function Landing() {
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.content}>
+        <Text style={styles.title}>Welcome to Notes App</Text>
+
+        <Text style={styles.description}>
+          Keep your thoughts organised. Create, save, edit and manage your
+          personal notes in one place.
+        </Text>
+
+        <Pressable
+          style={styles.button}
+          onPress={() => router.push("/register")}
+        >
+          <Text style={styles.buttonText}>Create Account</Text>
+        </Pressable>
+
+        <Pressable
+          style={styles.loginButton}
+          onPress={() => router.push("/login")}
+        >
+          <Text style={styles.buttonText}>Login</Text>
+        </Pressable>
+      </View>
+    </SafeAreaView>
+  );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#010709",
+    justifyContent: "center",
+  },
+  content: {
+    padding: 25,
+  },
+  title: {
+    color: "#ffffff",
+    fontSize: 30,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 20,
+  },
+  description: {
+    color: "#BDBDDB",
+    fontSize: 16,
+    textAlign: "center",
+    lineHeight: 25,
+    marginBottom: 35,
+  },
+  button: {
+    backgroundColor: "#306A68",
+    padding: 15,
+    borderRadius: 8,
+    alignItems: "center",
+    marginBottom: 15,
+  },
+  loginButton: {
+    backgroundColor: "#455A64",
+    padding: 15,
+    borderRadius: 8,
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "#ffffff",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+});
 // import * as Device from 'expo-device';
 // import { Platform, StyleSheet } from 'react-native';
 // import { SafeAreaView } from 'react-native-safe-area-context';
